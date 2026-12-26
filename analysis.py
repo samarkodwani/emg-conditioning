@@ -1,7 +1,7 @@
 """EMG during a proboscis extension reflex (PER) conditioning task: raw EMG, spike raster and PSTH.
 
 For each bee in data/<bee>/ (files trial_NN.bin and test_NN.bin) this makes one figure with three stacked
-panels on a shared time axis, saved to figures/<bee>.png and shown on screen:
+panels on a shared time axis, saved to figures/emg_<bee>.png and shown on screen:
   1. raw EMG, one trace per trial (stacked)
   2. spike raster, one row per trial
   3. PSTH, one curve per trial (100 ms bins, smooth curve through the bin midpoints)
@@ -122,7 +122,7 @@ if __name__ == "__main__":
             print(f"skipping {folder}: {path} not found")
             continue
         fig = make_figure(load_trials(path), title)
-        out = os.path.join(FIG_DIR, f"{folder}.png")
+        out = os.path.join(FIG_DIR, f"emg_{folder}.png")
         fig.savefig(out, dpi=150)  # overwritten on every run
         print("saved", out)
     plt.show()

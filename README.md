@@ -7,7 +7,7 @@ This work was done at the Neuronal Systems Laboratory, University of Hyderabad, 
 
 | Bee that learned | Bee that did not learn |
 |---|---|
-| ![learned](figures/bee_learnt.png) | ![no learning](figures/bee_no_learning.png) |
+| ![learned](figures/emg_bee_learnt.png) | ![no learning](figures/emg_bee_no_learning.png) |
 
 ## Task
 
