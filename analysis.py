@@ -23,6 +23,7 @@ FIG_DIR = os.path.join(HERE, "figures")
 
 FS = 15000  # sampling rate (Hz)
 CS = (6, 10)  # CS (hexanol) from 6 s to 10 s
+REWARD = (9, 12)  # sucrose reward window; shaded on training trials only (not given on test trials)
 LOWPASS_HZ = 1000
 SOS = butter(4, LOWPASS_HZ, btype="low", fs=FS, output="sos")
 BASELINE_END = 6  # baseline = 0-6 s, before CS onset
@@ -50,6 +51,7 @@ def load_trials(folder):
         spikes, _ = find_peaks(centered, height=thr)
         trials.append(dict(
             name=f"{kind.capitalize()} {int(num)}",
+            rewarded=(kind == "trial"),  # test trials had no sucrose
             t=np.arange(len(raw)) / FS,
             raw=raw - np.median(raw[: BASELINE_END * FS]),
             spikes=spikes / FS,
@@ -93,6 +95,20 @@ def make_figure(trials, title):
 
     for ax in (ax_emg, ax_ras, ax_psth):
         ax.axvspan(*CS, color="tab:blue", alpha=0.15, label="CS (hexanol, 6-10 s)" if ax is ax_emg else None)
+    # sucrose reward: shaded only in the rows of rewarded (training) trials; in the PSTH, where trials are
+    # superimposed, the whole panel is shaded
+    first = True
+    for i, tr in enumerate(trials):
+        if not tr["rewarded"]:
+            continue
+        label = "Sucrose (training trials only)" if first else None
+        first = False
+        ax_emg.fill_between(REWARD, i * spacing - spacing / 2, i * spacing + spacing / 2,
+                            color="tab:red", alpha=0.15, lw=0, label=label)
+        ax_ras.fill_between(REWARD, i - 0.5, i + 0.5, color="tab:red", alpha=0.15, lw=0)
+    if any(tr["rewarded"] for tr in trials):
+        ax_psth.axvspan(*REWARD, color="tab:red", alpha=0.10)
+    ax_emg.set_ylim(-spacing / 2, (n - 1) * spacing + spacing / 2)
     ax_emg.legend(loc="upper right", fontsize=8)
     fig.tight_layout()
     return fig

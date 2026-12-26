@@ -30,7 +30,9 @@ Each figure has three panels on a shared time axis, one trace/row/curve per tria
 2. **Spike raster**, one row per trial.
 3. **PSTH**, spikes per 100 ms bin, one smooth curve per trial through the bin midpoints.
 
-The blue band marks the CS. The sucrose reward is not drawn.
+The blue band marks the CS (hexanol, 6-10 s). The red band marks the sucrose reward window (9-12 s) and is drawn only
+on training trials, in each trial's own row; test trials had no reward, so they have no red band. In the PSTH panel,
+where trials are superimposed, the red band covers the whole panel.
 
 ## Analysis
 
